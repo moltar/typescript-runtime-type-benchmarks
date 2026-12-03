@@ -2,6 +2,7 @@ export const cases = [
   'aeria',
   'ajv',
   'arktype',
+  'arktype-aot',
   'ata',
   'ata-aot',
   'banditypes',

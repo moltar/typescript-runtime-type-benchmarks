@@ -21,6 +21,11 @@ async function main() {
           // hack: manually run the spectypes and ts-runtime-checks compilation step - avoids
           // having to run it before any other benchmark, esp when working
           // locally and checking against a few selected ones.
+          if (c === 'arktype-aot') {
+            childProcess.execSync('npm run compile:arktype-aot', {
+              stdio: 'inherit',
+            });
+          }
           if (c === 'spectypes') {
             childProcess.execSync('npm run compile:spectypes', {
               stdio: 'inherit',

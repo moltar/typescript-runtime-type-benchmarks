@@ -7,6 +7,7 @@ import { cases } from '../cases';
 import '../cases/aeria';
 import '../cases/ajv';
 import '../cases/arktype';
+import '../cases/arktype-aot';
 import '../cases/ata';
 import '../cases/ata-aot';
 import '../cases/banditypes';

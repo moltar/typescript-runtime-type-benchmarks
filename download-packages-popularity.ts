@@ -15,6 +15,10 @@ export const packages = [
     packageName: 'arktype',
   },
   {
+    name: 'arktype-(ahead-of-time)',
+    packageName: 'arktype',
+  },
+  {
     name: 'ata',
     packageName: 'ata-validator',
   },
