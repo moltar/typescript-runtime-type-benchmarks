@@ -15,7 +15,16 @@ const t = type({
   },
 });
 
+const tSafe = t.onDeepUndeclaredKey('delete');
 const tStrict = t.onDeepUndeclaredKey('reject');
+
+createCase('arktype', 'parseSafe', () => {
+  return data => tSafe.assert(data);
+});
+
+createCase('arktype', 'parseStrict', () => {
+  return data => tStrict.assert(data);
+});
 
 createCase('arktype', 'assertLoose', () => {
   return data => {
@@ -28,15 +37,5 @@ createCase('arktype', 'assertStrict', () => {
   return data => {
     if (tStrict.allows(data)) return true;
     throw new Error('Invalid');
-  };
-});
-
-createCase('arktype', 'parseStrict', () => {
-  return data => {
-    const out = tStrict(data);
-
-    if (out instanceof type.errors) throw new Error('Invalid');
-
-    return out;
   };
 });

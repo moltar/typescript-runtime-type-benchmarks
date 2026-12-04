@@ -15,6 +15,7 @@
 * [aeria](https://github.com/aeria-org/aeria)
 * [ajv](https://ajv.js.org/)
 * [ArkType](https://github.com/arktypeio/arktype)
+* [ArkType (ahead-of-time)](https://arktype.io/docs/precompile)
 * [ata-validator](https://github.com/ata-core/ata-validator)
 * [ata-validator (ahead-of-time)](https://github.com/ata-core/ata-validator)
 * [banditypes](https://github.com/thoughtspile/banditypes)

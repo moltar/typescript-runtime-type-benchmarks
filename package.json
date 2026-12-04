@@ -14,8 +14,9 @@
     "start": "ts-node index.ts",
     "start:bun": "bun index.ts",
     "start:deno": "deno -A index.ts",
-    "test:build": "npm run compile:ata-aot && npm run compile:spectypes && npm run compile:ts-runtime-checks && npm run compile:typebox && npm run compile:typia && npm run compile:deepkit && npm run compile:ts-auto-guard && npm run compile:type-predicate-generator && npm run compile:paseri && npm run compile:paseri-aot && npm run compile:mionjs-run-types && tsc --noEmit",
-    "test": "npm run compile:ata-aot && npm run compile:spectypes && npm run compile:ts-runtime-checks && npm run compile:typebox && npm run compile:typia && npm run compile:deepkit && npm run compile:ts-auto-guard && npm run compile:type-predicate-generator && npm run compile:paseri && npm run compile:paseri-aot && npm run compile:mionjs-run-types && vitest run",
+    "test:build": "npm run compile:arktype-aot && npm run compile:ata-aot && npm run compile:spectypes && npm run compile:ts-runtime-checks && npm run compile:typebox && npm run compile:typia && npm run compile:deepkit && npm run compile:ts-auto-guard && npm run compile:type-predicate-generator && npm run compile:paseri && npm run compile:paseri-aot && npm run compile:mionjs-run-types && tsc --noEmit",
+    "test": "npm run compile:arktype-aot && npm run compile:ata-aot && npm run compile:spectypes && npm run compile:ts-runtime-checks && npm run compile:typebox && npm run compile:typia && npm run compile:deepkit && npm run compile:ts-auto-guard && npm run compile:type-predicate-generator && npm run compile:paseri && npm run compile:paseri-aot && npm run compile:mionjs-run-types && vitest run",
+    "compile:arktype-aot": "esbuild cases/arktype-aot/src/build.ts --bundle --packages=external --platform=node --format=esm --outfile=node_modules/.cache/arktype-aot-build.mjs && node node_modules/.cache/arktype-aot-build.mjs && tsc --emitDeclarationOnly --declaration --noEmit false --rootDir cases/arktype-aot/src --outDir cases/arktype-aot/build cases/arktype-aot/src/index.ts",
     "compile:deepkit": "deepkit-type-install && rimraf cases/deepkit/build && tsc -p cases/deepkit/tsconfig.json",
     "compile:paseri": "rimraf cases/paseri/build && esbuild cases/paseri/src/index.ts --bundle --minify --platform=node --outdir=cases/paseri/build && tsc --emitDeclarationOnly cases/paseri/src/index.ts --outDir cases/paseri/build",
     "compile:ata-aot": "rimraf cases/ata-aot/build cases/ata-aot/src/generated && esbuild cases/ata-aot/src/generate.ts --bundle --platform=node --format=cjs --outfile=cases/ata-aot/build/generate.cjs && node cases/ata-aot/build/generate.cjs && esbuild cases/ata-aot/src/index.ts --bundle --minify --platform=node --outdir=cases/ata-aot/build && tsc --emitDeclarationOnly --module esnext --moduleResolution bundler --target es2022 --lib es2022,dom --skipLibCheck cases/ata-aot/src/index.ts --outDir cases/ata-aot/build",
@@ -52,7 +53,7 @@
     "@typeofweb/schema": "0.7.3",
     "@types/benchmark": "2.1.5",
     "ajv": "8.20.0",
-    "arktype": "2.2.3",
+    "arktype": "3.0.2",
     "ata-validator": "1.32.1",
     "banditypes": "0.3.0",
     "benny": "3.7.1",
@@ -114,6 +115,7 @@
     "zod3": "npm:zod@3.25.76"
   },
   "devDependencies": {
+    "@ark/aot": "3.0.2",
     "@babel/cli": "7.29.17",
     "@babel/core": "7.29.17",
     "@babel/preset-env": "7.29.17",
@@ -135,6 +137,9 @@
     "vitest": "3.2.7"
   },
   "overrides": {
+    "@ark/aot": {
+      "eslint": ">=8"
+    },
     "@sinclair/typemap": {
       "zod": "$zod"
     }

@@ -9,6 +9,13 @@
   ],
   "packageRules": [
     {
+      "matchPackageNames": [
+        "arktype",
+        "@ark/*"
+      ],
+      "groupName": "arktype"
+    },
+    {
       "updateTypes": [
         "minor",
         "patch",
