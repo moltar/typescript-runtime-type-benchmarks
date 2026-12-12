@@ -29,6 +29,7 @@
 * [dhi](https://github.com/justrach/dhi-zig/tree/main/js-bindings)
 * [@effect/schema](https://github.com/Effect-TS/effect/blob/main/packages/schema/README.md)
 * [io-ts](https://github.com/gcanti/io-ts)
+* [is-kit](https://github.com/necoz-oss/is-kit)
 * [jet-validators](https://github.com/seanpmaxwell/jet-validators)
 * [joi](https://github.com/hapijs/joi)
 * [jointz](https://github.com/moodysalem/jointz)

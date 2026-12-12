@@ -18,6 +18,7 @@ import '../cases/cleaners';
 import '../cases/computed-types';
 import '../cases/decoders';
 import '../cases/io-ts';
+import '../cases/is-kit';
 import '../cases/joi';
 import '../cases/jointz';
 import '../cases/json-decoder';

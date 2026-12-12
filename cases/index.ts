@@ -13,6 +13,7 @@ export const cases = [
   'computed-types',
   'decoders',
   'io-ts',
+  'is-kit',
   'joi',
   'jointz',
   'json-decoder',
