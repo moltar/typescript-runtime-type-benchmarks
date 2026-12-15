@@ -51,6 +51,10 @@ export const packages = [
     packageName: 'io-ts',
   },
   {
+    name: 'is-kit',
+    packageName: 'is-kit',
+  },
+  {
     name: 'jointz',
     packageName: 'jointz',
   },
