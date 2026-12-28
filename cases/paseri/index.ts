@@ -64,13 +64,17 @@ addCase('paseri', 'parseStrict', data => {
 });
 
 addCase('paseri', 'assertLoose', data => {
-  dataTypePassthrough.parse(data);
+  if (!dataTypePassthrough.is(data)) {
+    throw new Error('Invalid');
+  }
 
   return true;
 });
 
 addCase('paseri', 'assertStrict', data => {
-  dataTypeStrict.parse(data);
+  if (!dataTypeStrict.is(data)) {
+    throw new Error('Invalid');
+  }
 
   return true;
 });

@@ -15,13 +15,17 @@ addCase('paseri-(ahead-of-time)', 'parseStrict', data => {
 });
 
 addCase('paseri-(ahead-of-time)', 'assertLoose', data => {
-  DataTypePassthrough.parse(data);
+  if (!DataTypePassthrough.is(data)) {
+    throw new Error('Invalid');
+  }
 
   return true;
 });
 
 addCase('paseri-(ahead-of-time)', 'assertStrict', data => {
-  DataTypeStrict.parse(data);
+  if (!DataTypeStrict.is(data)) {
+    throw new Error('Invalid');
+  }
 
   return true;
 });
